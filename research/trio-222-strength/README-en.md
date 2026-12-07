@@ -9,7 +9,7 @@ This document studies the theory $`T`$ whose proof-theoretic ordinal is the orde
 - **Conjecture**: $`T = \Pi^1_2\text{-}\mathsf{CA}_0`$. That is, $`\mathrm{ot}(\downarrow(0,0,0)(1,1,1)(2,2,2)) = |\Pi^1_2\text{-}\mathsf{CA}_0|`$. If this is true, $`|\Pi^1_2\text{-}\mathsf{CA}_0|`$ is strictly smaller than the whole trio sequence (§3)
 - **Rejected candidate**: Arai's $`\Sigma^{1-}_2\text{-}\mathsf{CA} + \Pi^1_1\text{-}\mathsf{CA}_0`$ is considered too small (§4)
 - **Relation to proof methods**: Why Hunter-style labelling and hzyhhzy's ranking, as they are, do not reach $`\downarrow(0,0,0)(1,1,1)(2,2,2)`$ (§1, §5)
-- **Can Goucher's method decide it**: There is exactly one array $`X`$ with $`\rho(X) = \lvert \Pi^1_2\text{-}\mathsf{CA}_0 \rvert`$, and $`(0,0,0)(1,1,1) \prec X \preceq (0,0,0,0)(1,1,1,1)`$. Goucher's method alone cannot determine $`X`$. We state the two claims that are needed and the obstacle to them (in $`\downarrow(2,2,2)`$, every column has at most one ancestor in row 2) (§6.3). We state a proposal to move hzyhhzy's machine into $`\downarrow(2,2,2)`$, and the restriction that remains in this proposal (the only rank-3 value that can receive a new argument is the most recent one) (§6.4). The same restriction gives a contradiction one level lower (arrays with 2 rows and $`\Pi^1_1\text{-}\mathsf{CA}_0`$). The difference between the two levels is this. Among the values made under a new record, the ones that reach a call of an old record are only rank 0 at the lower level, and up to the arithmetic level (rank 1) at the $`\Pi^1_2`$ level (§6.5). There are two moves between the region of an old record and the new context (the down move carries values up to rank 1, and the up move carries values up to rank 2), and continuations do not need to be passed. The remaining restriction is that, in the region of an old record, the receipts of $`\Pi^1_1`$ and $`\Pi^1_2`$ sets of the new context cannot be opened (§6.6). In hzyhhzy's program, the situations that meet this restriction do not occur, so no reordering is needed. However, §6.6 and this conclusion rely only on the fact that the needed moves are possible now. This kind of argument works regardless of rank, and when applied to $`\Pi^1_4\text{-}\mathsf{CA}_0`$ it gives a wrong conclusion, so it does not decide the question. What decides it is that the needed moves remain possible afterwards (the room left in the array) (§6.7). We compare the forms of room. In $`\downarrow S(H,1)`$, any number of records can be stacked. What is restricted is the depth of the chain in the row one below, inside the region of a record (at most $`t+1`$, and it does not increase under expansion). This is the opposite form to hzyhhzy's machine. With 2 rows, the restriction on the top row corresponds to removing set parameters from the top-level comprehension ($`\Pi^1_1\text{-}\mathsf{CA}_0^-`$, the Bachmann–Howard ordinal). Taking the same form with 3 rows gives Arai's theory, which does not agree with the conjecture. The remaining question is whether the nesting depth of rank-2 values between records can be bounded by the derivation alone (§6.8)
+- **Can Goucher's method decide it**: There is exactly one array $`X`$ with $`\rho(X) = \lvert \Pi^1_2\text{-}\mathsf{CA}_0 \rvert`$, and $`(0,0,0)(1,1,1) \prec X \preceq (0,0,0,0)(1,1,1,1)`$. Goucher's method alone cannot determine $`X`$. We state the two claims that are needed and the obstacle to them (in $`\downarrow(2,2,2)`$, every column has at most one ancestor in row 2) (§6.3). We state a proposal to move hzyhhzy's machine into $`\downarrow(2,2,2)`$, and the restriction that remains in this proposal (the only rank-3 value that can receive a new argument is the most recent one) (§6.4). The same restriction gives a contradiction one level lower (arrays with 2 rows and $`\Pi^1_1\text{-}\mathsf{CA}_0`$). The difference between the two levels is this. Among the values made under a new record, the ones that reach a call of an old record are only rank 0 at the lower level, and up to the arithmetic level (rank 1) at the $`\Pi^1_2`$ level (§6.5). There are two moves between the region of an old record and the new context (the down move carries values up to rank 1, and the up move carries values up to rank 2), and continuations do not need to be passed. The remaining restriction is that, in the region of an old record, the receipts of $`\Pi^1_1`$ and $`\Pi^1_2`$ sets of the new context cannot be opened (§6.6). In hzyhhzy's program, the situations that meet this restriction do not occur, so no reordering is needed. However, §6.6 and this conclusion rely only on the fact that the needed moves are possible now. This kind of argument works regardless of rank, and when applied to $`\Pi^1_4\text{-}\mathsf{CA}_0`$ it gives a wrong conclusion, so it does not decide the question. What decides it is that the needed moves remain possible afterwards (the room left in the array) (§6.7). We compare the forms of room. In $`\downarrow S(H,1)`$, any number of records can be stacked. What is restricted is the depth of the chain in the row one below, inside the region of a record (at most $`t+1`$, and it does not increase under expansion). This is the opposite form to hzyhhzy's machine. With 2 rows, the restriction on the top row corresponds to removing set parameters from the top-level comprehension ($`\Pi^1_1\text{-}\mathsf{CA}_0^-`$, the Bachmann–Howard ordinal). Taking the same form with 3 rows gives Arai's theory, which does not agree with the conjecture. The remaining question is whether the nesting depth of rank-2 values between records can be bounded by the derivation alone (§6.8). This depth is not an obstacle. If pairs of columns of depths 1 and 2 are laid out in advance in the region of a record, the pairs play the role of hzyhhzy's reserve chain, and the instructions that make and call values can be carried out with $`t = 2`$ (checked on an example). This construction does not use ranks, so by the argument of §6.7 it must fail at some other instruction. Finding that instruction is the remaining question (§6.9). When programs are run on this construction, every instruction becomes one of 3 operations: making one value, making several values at once (an up move with index $`n`$), and calling a value. None of the typed programs we tried stopped. Untyped programs stop at a call once the value is in another row-1 tree. The argument of §6.7 requires stopping only for programs made from derivations about presentations of order type at least $`\rho(S(2,1)[2])`$, so experiments do not find where the construction stops. No construction that fixes the depth $`t`$ of the initial array reaches $`\rho(S(2,1))`$, so the question becomes which part of a typed program needs depth 3 or more (§6.10)
 
 ## 0. Notation
 
@@ -603,6 +603,169 @@ Notes:
 
 - The recovery of depth in Fact 13 was checked only for the previous record. Whether depth can be recovered any number of times has not been checked. The values lost at each recovery have not been examined either, except the rank-2 values lost in Fact 7.
 - The calibration with 2 rows is the agreement of the ordinals. It has not been checked that the 2-row machine can execute programs of $`\Pi^1_1\text{-}\mathsf{CA}_0^-`$.
+
+This question was examined in §6.9.
+
+### 6.9 What corresponds to the grade
+
+We examined the two points that §6.8 ("Clue: grades") left unchecked. From the result, we built inside $`\downarrow S(2,1)`$ something that corresponds to hzyhhzy's grade.
+
+**Conclusion.**
+
+1. In hzyhhzy's machine, calling a value returns to the state at the time the value was made. The body runs at the grade of the value, and the environment consists only of the arguments and the values captured when the value was made.
+2. In $`\downarrow S(H,1)`$ ($`H = 1, 2`$), the same holds for depth.
+   - Expansion creates no depth. Every column made by an expansion is a copy of a column of the bad part and has the same depth as that column (Facts 14, 15).
+   - When an up move goes to the copy of a column $`e`$, the part of the region of $`e`$ before $`e`$ comes back as a copy (Fact 16).
+3. Pairs of columns of depths 1 and 2 can be laid out in advance in the region of a record (Fact 19). These pairs play the role of hzyhhzy's reserve chain. Each time a value is made, the number of usable pairs drops by 1, and calling a value restores the number to what it was when the value was made (Fact 20). This construction needs only $`t = 2`$.
+4. Therefore Conclusion 4 of §6.8 must be revised. The depth between records can be supplied by the initial array, so it is not an obstacle. On the other hand, the construction of 3 does not use the ranks of values. By the argument of §6.7, no construction that does not use ranks can execute every instruction. So the construction of 3 must fail at some instruction not covered by Fact 20. We have not yet found where.
+
+**Calls in hzyhhzy's machine.** The following can be read from [SharedRecords.lean](https://github.com/hzyhhzy/proof-theoretic-ordinal-results/blob/main/bms-bounds/Upper/SharedRecords.lean).
+
+- The reserve of a state is a top-row chain whose length depends on the grade `q.fuel` of the state (`AtState`).
+- The proof `callPaid` for the instruction that calls a value builds the reserve after the call from the reserve of the record of the called value. That reserve is the `Funds` of the grade `target.value.grade` of the value. Hence the body runs at the grade of the value.
+- The same proof treats the environment after the call as the concatenation of the arguments (`xs`) and the values captured by the record of the value (`child`) (`appendPaid`).
+- When a value is allocated, both the grade of the continuation and the grade of the value are 1 less than the grade before the allocation (§6.8). Hence a value made in the body of a value $`v`$ has a smaller grade than $`v`$. When values are made in the body of a value again and again, the nesting depth does not exceed the initial grade.
+
+**Facts about depth.** We checked the following facts with [`bottom_row_checks.py`](bottom_row_checks.py). For Facts 14, 15 and 17, the arrays are the 724 arrays of §6.4 for 3 rows, and the same arrays as Fact 12 for 2 rows.
+
+- **Fact 14 (expansion creates no depth).** The depth of a column made by an expansion does not exceed the largest depth of the columns before the last column (8688 expansions in 2 and 3 rows together). This is stronger than "the largest depth of a region does not increase" of Fact 12. The last column, which the expansion removes, is not among the columns compared.
+- **Fact 15 (copies keep depth).** Let $`a`$ be the last column and $`u`$ the bad root, and call the columns $`[u, a)`$ from $`u`$ up to just before $`a`$ the bad part. A column made by an expansion is a copy of a column $`x`$ of the bad part, and its value in row $`H`$ is that of $`x`$. When $`x`$ is in the region of a record $`c`$, the depth of the copy equals the depth of $`x`$. The copy lies in the region of the copy of $`c`$ in the same copy if $`c \ge u`$, and in the region of $`c`$ if $`c \lt u`$ (32466 columns).
+- **Fact 16 (the up move restores the region).** Let the last column $`a`$ have value 1 in row 2 and row-2 parent $`c`$. Take a column $`e \lt a`$ with value 1 in row 2 that has $`c`$ as a row-1 ancestor, and go to the copy $`e'`$ of $`e`$ by an up move (Fact 8). Then the depth of $`e'`$ equals the depth of $`e`$. Moreover, the depths of the columns of the region of $`e'`$ before $`e'`$ agree, with multiplicity, with the depths of the columns of the region of $`e`$ before $`e`$ (3 rows, 1011 pairs).
+- **Fact 17 (copies keep the capacity of a record).** The largest depth of the columns of the region of a record $`c`$ other than the last column (0 if there are none) is called the **capacity** of $`c`$.
+  - After an expansion, the capacity of each record before $`a`$ is unchanged.
+  - The capacity of a copy of a record $`r`$ of the bad part equals the capacity of $`r`$. In the copy attached last, however, it may be 1 less, because the new last column is not counted.
+  - We checked 52665 records; 696 of them had capacity 1 less. This is the case in Fact 13 where calling the newest record gives depth $`t-1`$.
+- **Fact 18 (slack at the start).** For a column $`x`$ of the region of a record $`c`$, the largest depth of the columns of the region of $`c`$ before $`x`$ (0 if there are none) minus the depth of $`x`$ is called the **slack** of $`x`$. The slack of the last column of $`S(2,1)[t]`$ is $`-1`$. Each time we set the bottom row to 0 and make one down move, the slack increases by 1. After $`t`$ times, the last column has depth 1 and slack $`t-1`$ ($`1 \le t \le 4`$).
+
+Fact 16 says about depth and slack the same thing as Conclusion 1. Going back to the column $`e`$ of a value by an up move makes both the depth and the slack those of $`e`$. A down move increases the slack, at the cost of losing the rank-2 values above the level it goes down to.
+
+**Reserve pairs.** Consider a column $`e`$ of depth 1 in the region of a record $`c`$ such that the next column $`e+1`$ is a column of depth 2 in the same region and a row-1 child of $`e`$. These two columns are called a **reserve pair**.
+
+- **Fact 19 (laying out reserve pairs).** From $`S(2,1)[t]`$ ($`2 \le t \le 4`$), go down to depth 2 by down moves, set the bottom row to 0, and expand with index $`n`$ ($`1 \le n \le 3`$). The only record of the resulting array is column 0. The depths of the columns of its region are $`1, 2, \ldots, t`$ repeated $`n+1`$ times. This expansion is Fact 4 (ii) of §6.4 (allocation inside a region), and it makes $`n+1`$ reserve pairs.
+- **Fact 20 (making and calling values with reserve pairs).** From the array of Fact 19 ($`t = 2, 3`$, $`n = 3`$), we did the following three steps in order.
+  - Make a value. Let $`a`$ be the last column. Take the newest reserve pair $`(e, e+1)`$ before $`a`$, and go to the copy of $`e+1`$ by an up move. The copy $`v`$ of $`e`$ is the new value.
+    - Both $`v`$ and the new last column have every row-0 and row-1 ancestor of $`a`$ (Fact 8). That is, $`v`$ captures the current context, and the continuation keeps the current context.
+    - $`v`$ is a row-1 ancestor of the new last column.
+    - The number of reserve pairs before the new last column is 1 less than the number before $`a`$. The number of reserve pairs before $`v`$ is the same.
+  - Make another value $`v_2`$ in the same way. The new last column has both $`v`$ and $`v_2`$ as row-1 ancestors.
+  - Call $`v`$. Go to $`v`$ by the move of Fact 10. The move stops at the down move over $`v`$, and the last column has the row-1 ancestors and the row-2 parent of $`v`$. The slack and the number of reserve pairs before it equal those of $`v`$. Every row-0 ancestor (the values of rank 1 or less) is kept.
+
+**Correspondence with the grade.**
+
+| | hzyhhzy's machine | Reserve pairs (Facts 19, 20) |
+|---|---|---|
+| Where the reserve is | A chain in the top row (row 2) | Reserve pairs in the region of a record (row 1) |
+| Making a value | Splits the chain into a new record, the body and the continuation. The grade drops by 1 | Goes to the copy of a reserve pair. The reserve pairs before the value and before the continuation drop by 1 |
+| Calling a value | Returns to the reserve of the record of the value (`callPaid`) | The part before the value comes back as a copy (Fact 16) |
+| Sharing between the body and the continuation | The chain is split in two, so $`\mathrm{space}(d+1) = 2\,\mathrm{space}(d) + 4`$ | The body and the continuation receive copies of the same reserve pairs, so the number does not grow |
+| Ranks of values | The rank decides the row used | Not used |
+
+The number of reserve pairs drops by 1 each time a value is made, and calling a value restores the number to what it was when the value was made. The nesting depth of values does not exceed the initial grade $`d`$ (Conclusion 1), so for the instructions that make and call values alone, $`d`$ reserve pairs suffice. For these two instructions, (a) and (b) of §6.8 can be answered as follows.
+
+- (a) The depth of the live column can be kept at 2 or less. No argument that bounds the depth between records by the derivation is needed.
+- (b) The rank-2 values lost by the move are values that do not enter the environment after the call. The environment after the call consists only of the arguments and the captured values (Conclusion 1), and the arguments of a rank-2 value have rank 1 or less. Values of rank 1 or less remain after the move as row-0 ancestors (Facts 10, 20). The captured values come back as ancestors of the column where the move ends.
+
+**Consequence of not using ranks.** The construction with reserve pairs does not change the rows used according to the ranks of values. If a construction that does not use the ranks of values could execute every instruction, then, as in §6.7, programs of $`\Pi^1_4\text{-}\mathsf{CA}_0`$ of width $`V = 5`$ could also be executed below $`S(2,1)[2]`$. Then hzyhhzy's ranking would give $`p_4 \le \rho(S(2,1)[2]) \lt \beta_3 \le p_4`$, a contradiction. Hence this construction fails at some instruction not covered by Fact 20.
+
+**Remaining question.** At which instruction does the construction with reserve pairs fail? The candidates are the following instructions, which Fact 20 does not cover (the instructions are defined in [Chapter 5 of the guide](https://github.com/koteitan/guide-of-z2-eq-bm4/blob/main/en/05-bm4-lower-calculus.md)).
+
+- The instruction that makes the record of a rank-3 value, and the instruction that calls a record. In particular, calling a record that receives rank-2 arguments.
+- The set instructions (`fresh`, `pack`, `unpack`). In hzyhhzy's machine, opening a receipt requires the declaration marker to be an ancestor of both the receipt and the live column (§6.6).
+- The instructions that receive answers from the oracle (`first`, `next`).
+
+The same question arises one level lower. If the construction with reserve pairs can be made in 2 rows, then by the calibration (§6.5) it must also fail at some instruction in 2 rows. According to §6.7, what does not work in 2 rows is carrying the marker received by the top-level value `gates` to the region of an old record. This concerns the set instructions. It is best to identify first the instruction that fails in 2 rows, and then compare what the same instruction does in 3 rows.
+
+Notes:
+
+- Fact 20 was checked only on one example. It has not been shown that the instructions that make and call values can be carried out in this form from every state.
+- Facts 14, 15 and 17 were also checked in 2 rows. Facts 16, 18, 19 and 20 were checked only in 3 rows. Whether the construction with reserve pairs can be made in 2 rows has not been checked.
+
+This question was examined in §6.10.
+
+### 6.10 Where the construction stops
+
+We examined the remaining question of §6.9 by actually running programs on this construction.
+
+**Conclusion.**
+
+1. In this construction, where values are referenced by the positions of their columns, each of the 8 instructions of [Chapter 5 of the guide](https://github.com/koteitan/guide-of-z2-eq-bm4/blob/main/en/05-bm4-lower-calculus.md) becomes one of the following 3 operations.
+   - Making one value (`alloc`, `fresh`, `pack`, `first`, `next`). This is the allocation of Fact 20.
+   - Making several values at once (`allocBatch`). One up move with index $`n`$ makes $`n`$ values.
+   - Calling a value (`call`, `unpack`). This is the move of Fact 10.
+2. None of the typed programs we tried stopped. They stopped only when the reserve pairs ran out. After every call, the number of reserve pairs before the new last column equalled the grade of the called value, and the captured values were row-0 ancestors of the new last column (Facts 22, 23).
+3. Untyped programs stop at a call. The move fails to reach the value when the value is in another row-1 tree than the last column. The tree splits at a row-1 up move whose axis is column 0. The number of calls before the stop hardly depends on the number of reserve pairs, and it grows with $`t`$ (Facts 21, 23).
+4. By the argument of §6.7, this construction can stop even for typed programs. However, the argument of §6.7 requires it to stop only for programs made from derivations about presentations whose order type is at least $`\rho(S(2,1)[2])`$. The programs we tried are not of this kind, so the fact that they did not stop does not contradict the argument of §6.7. Experiments of this size cannot find where the construction stops.
+5. Therefore we revise the question of §6.9. Every construction whose initial array is below $`S(2,1)[t_0]`$ for a fixed $`t_0`$ reaches only $`\rho(S(2,1)[t_0]) \lt \rho(S(2,1))`$. In the construction with reserve pairs, the grade is carried by the number of reserve pairs, and the depth used is at most 2. The remaining question is which part of a typed program needs depth 3 or more.
+
+**Replacing the instructions.** From Definition 7 (one step) of Chapter 5 of the guide and the table of Chapter 6, we replace each instruction by the following operation. Since values are referenced by the positions of their columns, the row of a value need not be decided by its rank.
+
+| Instruction | Machine of Chapter 6 of the guide | Construction with reserve pairs |
+|---|---|---|
+| `alloc` | A branch opening one place, and placing | Make one value (Fact 20) |
+| `fresh`, `pack` | The same | Make one marker, or one receipt that captures the marker and a value |
+| `first`, `next` | A branch opening one place, and placing a receipt. The array is decided before the answer is known | Make one receipt. The answer is kept as a label |
+| `allocBatch` | One branch opening $`n`$ places | One up move with index $`n`$ makes $`n`$ values |
+| `call` | The path of Lemma 3, and the call expansion | The move (Fact 10) |
+| `unpack` | An expansion with index 3 whose axis is the marker | Call the continuation with the value captured by the receipt as the argument |
+
+- About `unpack`. By Definition 7 of Chapter 5 of the guide, $`\langle \mathtt{unpack}\ n\ m\ \mathit{tok}\ k, \varepsilon \rangle \to \langle B_\ast, [w'_1] \frown \vec w \rangle`$. Here $`w'_1`$ is the value captured by the receipt $`\varepsilon_{\mathit{tok}}`$, and $`B_\ast`$ and $`\vec w`$ are the body and the captured values of the continuation $`\varepsilon_k`$. This is the same as calling the continuation $`k`$ with the argument $`w'_1`$.
+- About `allocBatch`. Repeating the operation that makes one value $`n`$ times uses $`n`$ reserve pairs. In rule (3), the grades of the values made together and the grade of the continuation may all be $`g \le d`$, so the grade needs to drop by 1 only. So, for the last column $`a`$, its record $`c`$, and the newest reserve pair $`(e, e+1)`$ before $`a`$, we cut the expansion $`A[n]`$ at the copy of $`e+1`$ in the copy $`B_n`$. Each of $`B_1, \ldots, B_{n-1}`$ is a copy of the whole $`[c, a)`$ and starts with a new record. The new values are the copies of $`e`$ in $`B_1, \ldots, B_n`$.
+- In the table of Chapter 6 of the guide, the only operation whose expansion index grows with the number of places is the branch of `allocBatch`. The induction value makes, in its body at the element $`n`$, $`n`$ continuations with one `allocBatch` (proof of Theorem 1 of Chapter 5 of the guide). The moves and allocations of this construction use only expansions with index 1 or less. By König's lemma, the number of steps that can be made from one array by expansions with index 1 or less is bounded. On the other hand, after an answer of the oracle, a descending sequence of unbounded length can follow. Hence an operation whose index grows with the answers is needed. In this construction, the only operation whose index grows is the up move of `allocBatch`.
+
+**Calling the same value again and again.** We checked the following fact with [`bottom_row_checks.py`](bottom_row_checks.py).
+
+- **Fact 21 (calls from the value's own state).** From an array made in the same way as in Fact 19 ($`t = 2, 3`$, $`1 \le n \le 4`$), make a value $`h`$ by the method of Fact 20. Call $`h`$ by the move, and from the state after the call, call $`h`$ again. Repeat this.
+  - Exactly $`3t+1`$ calls succeed. If one value is made between the calls, exactly $`3t`$ calls succeed ($`2 \le n \le 4`$). Neither depends on $`n`$.
+  - The last call that succeeds is a row-1 up move whose axis is column 0. Right after this call, the last column enters, for the first time, another row-1 tree than $`h`$, and the next move does not reach $`h`$.
+  - For example, for $`t = 2`$, $`n = 3`$, $`h`$ is column 13 and its record is column 8, and the axes of the 7 calls are columns 8, 13, 8, 8, 7, 0, 0 in order. Column 7 is the row-1 parent of column 8.
+
+This is the pattern in which the body of a value calls the value itself. Typed programs cannot have this pattern. The body can use only the arguments and the captured values; the captured values were made before the value, and the arguments have smaller rank than the value.
+
+**Running programs.**
+
+- **Fact 22 (programs written by hand).** We implemented the construction with reserve pairs in [`bottom_row_checks.py`](bottom_row_checks.py) as a machine that runs programs in continuation-passing style.
+  - Values are referenced by columns. When a value is made, the columns of the values it captures are recorded. When a move copies a segment, the values captured by the called value are referenced at the copies seen from the new last column.
+  - An expansion does not change the columns before the last column, so parents and depths are computed only for the new columns. In some runs, every expansion was compared with the expansion as defined.
+  - At every call, two things are checked: the number of reserve pairs before the new last column equals the grade of the called value (the number of reserve pairs before the value when it was made), and the captured values are row-0 ancestors of the new last column.
+
+  Let $`h(y, k) = k(y)`$, and let $`T`$ be the value that receives a value $`g`$ and makes and returns $`g \circ g`$. On arrays made in the same way as in Fact 19 ($`t = 2`$), each of the following 23 programs ran to its end.
+  - The $`N`$-fold composition of $`h`$ ($`N \le 4`$).
+  - Using $`T`$ $`m`$ times to call $`h`$ $`2^m`$ times ($`m \le 4`$; for $`m = 4`$ there are 55 calls).
+  - Applying $`T`$ to $`T`$ itself ($`F_0 = T`$, $`F_{j+1} = T(F_j)`$, $`J \le 2`$). This program has no simple type, but it halts.
+  - A value made in the body of a value `mk` is returned to a continuation made before `mk` was called, and is called from the body of another value `use`. This is repeated $`2^m`$ times with $`T`$ ($`m \le 3`$).
+  - A value made in the body of a value `P` is packed into a receipt (`pack`), and the body of the continuation opens the receipt (`unpack`) and calls the value in it. This is repeated $`2^m`$ times with $`T`$ ($`m \le 3`$).
+  - The body of the induction value at the element $`n`$ ($`n = 1, 2, 3, 5, 8`$). One up move (index $`n`$) makes $`n`$ continuations. Each continuation has as many reserve pairs before it as the continuation of the batch (2).
+- **Fact 23 (random programs).** We made programs in continuation-passing style at random and ran them on the same machine.
+  - We ran 1000 simply typed programs (the ranks of the types of values are at most 4) with 21 reserve pairs ($`t = 2`$). 986 of them ran to their end (with at most 50 calls), and the other 14 stopped because the reserve pairs ran out. None stopped at a call.
+  - We ran 300 untyped programs (every value takes 2 arguments, and any variable may be passed) for $`t = 2, 3`$ with 13 and 21 reserve pairs. Every program that stopped at a call stopped because the value was in another row-1 tree than the last column and the move did not reach it. The others ran out of reserve pairs or reached the length limit of the array.
+
+  | Untyped programs (300) | $`t = 2`$ | $`t = 3`$ |
+  |---|---|---|
+  | Stopped with 13 reserve pairs because the move did not reach the value | 295 | 286 |
+  | Number of calls before that (least, median) | 5, 8 | 8, 11 |
+  | Same way of stopping and same number of calls with 13 and 21 reserve pairs | 295 | 284 |
+
+**Programs for which stopping cannot be avoided.**
+
+- The arrays of Fact 19 for $`t = 2`$ are obtained from $`S(2,1)[2]`$ by repeated expansions, so their ranks are smaller than $`\rho(S(2,1)[2])`$. If this construction runs, without stopping, the program $`c_D`$ made from a derivation $`D`$ of $`\mathrm{Min}(\varphi)`$ for a presentation $`\varphi`$, then the ranking of §6.5 of Chapter 6 of the guide shows that the order type of $`\varphi`$ is smaller than $`\rho(S(2,1)[2])`$.
+- By $`\beta_3 \le p_4`$, $`\Pi^1_4\text{-}\mathsf{CA}_0`$ derives $`\mathrm{Min}(\varphi)`$ for a presentation $`\varphi`$ whose order type is at least $`\rho(S(2,1)[2])`$. On that program, this construction stops somewhere. If the conjecture $`p_2 = \rho(S(2,1))`$ is true, the same holds for derivations in $`\Pi^1_2\text{-}\mathsf{CA}_0`$.
+- The programs of Facts 22 and 23 do not use the oracle, and their execution is a single finite sequence. That they do not stop does not contradict the argument above. To find where the construction stops, one needs programs made from derivations as above. Their executions are beyond the size this machine can handle.
+
+**The role of the depth $`t`$.**
+
+- Every array of Fact 19 is obtained from $`S(2,1)[t]`$, and $`\rho(S(2,1)) = \sup_t \rho(S(2,1)[t])`$. Every construction whose initial array is below $`S(2,1)[t_0]`$ for a fixed $`t_0`$ reaches only $`\rho(S(2,1)[t_0])`$. Hence, if the conjecture $`p_2 = \rho(S(2,1))`$ is true, a construction that runs the programs of $`\Pi^1_2\text{-}\mathsf{CA}_0`$ must take $`t`$ larger according to the program.
+- In the construction with reserve pairs, the grade is carried by the number of reserve pairs (Facts 20, 22). The depth used is at most 2.
+- In Facts 21 and 23, the number of calls before an untyped program stops hardly depends on the number of reserve pairs, and it grows with $`t`$. In particular, in Fact 21, $`t`$ decides the number of calls until the axis of the move to the same value goes down to column 0. This number is different from the grade.
+
+**Remaining question.** Which part of a typed program needs depth 3 or more? In other words, in a construction whose initial array is below $`S(2,1)[t]`$ with $`t`$ taken larger according to the program, what does the added depth carry? One candidate is the rank of values. hzyhhzy's machine uses one row for each rank. $`\downarrow S(2,1)`$ has only 3 rows, but the depth inside the region of a record can be used up to $`t+1`$. We have not tried this candidate.
+
+The same holds one level lower. In 2 rows, an array made in the same way as in Fact 19 is below $`S(1,1)[2]`$, and $`\rho(S(1,1)[2]) \lt \rho(S(1,1))`$. $`\rho(S(1,1))`$ is the Bachmann–Howard ordinal, the ordinal of $`\Pi^1_1\text{-}\mathsf{CA}_0^-`$ (§6.8). Hence in 2 rows, too, a construction with the depth fixed at 2 does not reach $`\Pi^1_1\text{-}\mathsf{CA}_0^-`$. We have not implemented the construction in 2 rows.
+
+Notes:
+
+- Facts 22 and 23 check the 3 operations only in states that small programs reach. They do not show that every typed program runs without stopping. By Conclusion 4, that does not hold.
+- When opening a receipt, the machine does not check that the marker is the marker of the receipt. The types of Chapter 5 of the guide guarantee it.
+- The count $`3t+1`$ of Fact 21 was checked only for $`t = 2, 3`$.
 
 ## References
 
