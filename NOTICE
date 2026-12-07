@@ -43,7 +43,8 @@ Licensed under the Apache License, Version 2.0.
 See LICENSE for the full license text.
 
 - Added YesMetaZFC/BMS/BottomRowSegment.lean.
-- Added research/trio-222-strength/README.md and
-  research/trio-222-strength/bottom_row_checks.py.
+- Added research/trio-222-strength/: README.md (Chinese),
+  README-ja.md (Japanese), README-en.md (English) and
+  bottom_row_checks.py.
 - Changed YesMetaZFC/BMS.lean: added the import of
   YesMetaZFC.BMS.BottomRowSegment.
