@@ -16,6 +16,7 @@ import YesMetaZFC.BMS.LocalDescent
 import YesMetaZFC.BMS.FinitePatternDescent
 import YesMetaZFC.BMS.SeedExpansion
 import YesMetaZFC.BMS.HeightDescent
+import YesMetaZFC.BMS.BottomRowSegment
 import YesMetaZFC.BMS.SeedRepresentation
 import YesMetaZFC.BMS.BM4WellOrder
 import YesMetaZFC.BMS.ExpansionRepresentation
