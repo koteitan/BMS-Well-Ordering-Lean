@@ -1,4 +1,4 @@
-"""Checks for the README, sections 6.4 to 6.10: arrays below (0,0,0)(1,1,1)(2,2,2).
+"""Checks for the README, sections 6.4 to 6.11: arrays below (0,0,0)(1,1,1)(2,2,2).
 
 BM4 is implemented directly from its definition (parents, ancestors,
 expansion).  Rows are numbered from 0; row 2 is the bottom row of a
@@ -843,7 +843,7 @@ class Machine:
         self.A, self.par, self.depth, self.src = [], [[], [], []], [], []
         self.vals, self.ncalls, self.verify = {}, 0, verify
         self.compared = 0
-        self.batches = []
+        self.batches, self.moves = [], []
         self._extend(list(A), [None] * len(A))
 
     def _extend(self, cols, srcs):
@@ -947,8 +947,22 @@ class Machine:
         self.expand_cut(n, a + (n - 1) * L + (e + 1 - c) + 1)
         return [a + (q - 1) * L + (e - c) for q in range(1, n + 1)]
 
+    def level(self, x):
+        """The number of row-1 ancestors of column x."""
+        n, j = 0, self.par[1][x]
+        while j is not None:
+            n, j = n + 1, self.par[1][j]
+        return n
+
     def travel(self, e):
-        """travel() of section 6.7, on the machine's array."""
+        """travel() of section 6.7, on the machine's array.  Successful moves are kept in
+        self.moves as (kind, pivot)."""
+        r = self._travel(e)
+        if r is not None:
+            self.moves.append(r)
+        return r
+
+    def _travel(self, e):
         for _ in range(4 * len(self.A) + 4):
             A, par = self.A, self.par
             x = len(A) - 1
@@ -1281,6 +1295,368 @@ def check_random_programs():
                            sum(1 for a, b in zip(runs[12], runs[20]) if a == b))
     return cases, bad
 
+
+# ---------- section 6.11: typed programs that stop, and the levels they use ----------
+
+# A simply typed program found among RandomProgram(seed, True, maxrank=8, budget=300)
+# (seed 152) and shrunk by replacing subterms with halt while it still stops at t = 2.
+FACT24_PROGRAM = ('alloc',
+ 'v1',
+ [],
+ ['v2', 'v3'],
+ ('alloc',
+  'v4',
+  ['v2'],
+  ['v5'],
+  ('alloc',
+   'v6',
+   ['v5'],
+   ['v7'],
+   ('alloc',
+    'v33',
+    [],
+    ['v34', 'v35'],
+    ('alloc',
+     'v37',
+     [],
+     ['v38', 'v39'],
+     ('alloc',
+      'v40',
+      [],
+      ['v41', 'v42'],
+      ('halt', 'done'),
+      ('alloc', 'v50', [], ['v51'], ('halt', 'done'), ('call', 'v38', ['v40', 'v50']))),
+     ('call', 'v34', ['v37'])),
+    ('call', 'v5', ['v33'])),
+   ('call', 'v2', ['v6', 'v6'])),
+  ('alloc',
+   'v60',
+   ['v4'],
+   ['v61'],
+   ('alloc',
+    'v63',
+    ['v4'],
+    ['v64'],
+    ('alloc',
+     'v65',
+     ['v64'],
+     ['v66'],
+     ('alloc',
+      'v67',
+      ['v64'],
+      ['v68', 'v69'],
+      ('alloc',
+       'v74',
+       ['v68'],
+       ['v75'],
+       ('alloc', 'v76', [], [], ('halt', 'token'), ('call', 'v68', ['v76', 'v76'])),
+       ('alloc', 'v77', [], [], ('halt', 'token'), ('call', 'v64', ['v74', 'v77']))),
+      ('alloc',
+       'v78',
+       ['v64', 'v67'],
+       ['v79'],
+       ('alloc',
+        'v80',
+        [],
+        ['v81'],
+        ('alloc',
+         'v82',
+         [],
+         [],
+         ('halt', 'token'),
+         ('alloc',
+          'v83',
+          [],
+          ['v84', 'v85'],
+          ('halt', 'done'),
+          ('call', 'v81', ['v82', 'v83']))),
+        ('alloc',
+         'v86',
+         ['v64', 'v67'],
+         ['v87', 'v88'],
+         ('alloc',
+          'v91',
+          ['v67', 'v87'],
+          ['v92'],
+          ('call', 'v92', ['v67', 'v87']),
+          ('call', 'v64', ['v91', 'v87'])),
+         ('call', 'v80', ['v86']))),
+       ('alloc', 'v93', [], [], ('halt', 'token'), ('call', 'v64', ['v78', 'v93'])))),
+     ('call', 'v4', ['v65'])),
+    ('call', 'v4', ['v63'])),
+   ('call', 'v4', ['v60']))),
+ ('alloc',
+  'v94',
+  [],
+  ['v95', 'v96'],
+  ('alloc', 'v97', [], [], ('halt', 'token'), ('call', 'v96', ['v97'])),
+  ('alloc', 'v98', [], ['v99'], ('halt', 'done'), ('call', 'v1', ['v94', 'v98']))))
+
+FACT24_TYPES = {'v1': ((('b',), ('b',)), (('b', 'b'),)),
+ 'v2': (('b',), ('b',)),
+ 'v3': (('b', 'b'),),
+ 'v33': ((((('b', 'b'), ('b',)), 'b'),), 'b'),
+ 'v34': (((('b', 'b'), ('b',)), 'b'),),
+ 'v35': 'b',
+ 'v37': ((('b', 'b'), ('b',)), 'b'),
+ 'v38': (('b', 'b'), ('b',)),
+ 'v39': 'b',
+ 'v4': ((((((('b', 'b'), ('b',)), 'b'),), 'b'),),),
+ 'v40': ('b', 'b'),
+ 'v41': 'b',
+ 'v42': 'b',
+ 'v5': (((((('b', 'b'), ('b',)), 'b'),), 'b'),),
+ 'v50': ('b',),
+ 'v51': 'b',
+ 'v6': ('b',),
+ 'v60': (((((('b', 'b'), ('b',)), 'b'),), 'b'),),
+ 'v61': ((((('b', 'b'), ('b',)), 'b'),), 'b'),
+ 'v63': (((((('b', 'b'), ('b',)), 'b'),), 'b'),),
+ 'v64': ((((('b', 'b'), ('b',)), 'b'),), 'b'),
+ 'v65': (((((('b', 'b'), ('b',)), 'b'),), 'b'),),
+ 'v66': ((((('b', 'b'), ('b',)), 'b'),), 'b'),
+ 'v67': (('b', 'b'), ('b',)),
+ 'v68': ('b', 'b'),
+ 'v69': ('b',),
+ 'v7': 'b',
+ 'v74': (((('b', 'b'), ('b',)), 'b'),),
+ 'v75': ((('b', 'b'), ('b',)), 'b'),
+ 'v76': 'b',
+ 'v77': 'b',
+ 'v78': (((('b', 'b'), ('b',)), 'b'),),
+ 'v79': ((('b', 'b'), ('b',)), 'b'),
+ 'v80': (('b', (((('b',), ((('b',),),)),), 'b')),),
+ 'v81': ('b', (((('b',), ((('b',),),)),), 'b')),
+ 'v82': 'b',
+ 'v83': (((('b',), ((('b',),),)),), 'b'),
+ 'v84': ((('b',), ((('b',),),)),),
+ 'v85': 'b',
+ 'v86': ('b', (((('b',), ((('b',),),)),), 'b')),
+ 'v87': 'b',
+ 'v88': (((('b',), ((('b',),),)),), 'b'),
+ 'v91': (((('b', 'b'), ('b',)), 'b'),),
+ 'v92': ((('b', 'b'), ('b',)), 'b'),
+ 'v93': 'b',
+ 'v94': (('b',), ('b',)),
+ 'v95': ('b',),
+ 'v96': ('b',),
+ 'v97': 'b',
+ 'v98': (('b', 'b'),),
+ 'v99': ('b', 'b')}
+
+
+def type_check(term, env, types):
+    """Simple types for terms of run() made of alloc, batch, call and halt.  A type is 'b'
+    (a token) or the tuple of the argument types; `types` gives the type of every name.
+    Raises AssertionError if the term is not typed."""
+    op = term[0]
+    if op == 'halt':
+        return
+    if op == 'call':
+        _, f, args = term
+        assert env[f] != 'b' and len(args) == len(env[f])
+        assert all(env[a] == s for a, s in zip(args, env[f]))
+        return
+    if op == 'alloc':
+        items, cont = [term[1:5]], term[5]
+    else:
+        assert op == 'batch'
+        items, cont = term[1], term[2]
+    env = dict(env)
+    for x, capt, params, body in items:
+        ty = types[x]
+        assert all(y in env for y in capt)
+        if ty == 'b':
+            assert params == [] and body == ('halt', 'token')
+        else:
+            assert len(params) == len(ty) and all(types[q] == s for q, s in zip(params, ty))
+            benv = {y: env[y] for y in capt}
+            benv.update(zip(params, ty))
+            type_check(body, benv, types)
+        env[x] = ty
+    type_check(cont, env, types)
+
+
+def run_moves(prog, t, n, **kw):
+    """Runs prog on prepared(t, n); returns the result ('done' or the reason of the stop)
+    and the lowest row-1 level of the pivots of the row-1 up moves (None if there are
+    none)."""
+    M = Machine(prepared(t, n))
+    try:
+        res = M.run(prog, **kw)
+    except Stop as ex:
+        res = str(ex)
+    lv = [M.level(p) for kind, p in M.moves if kind == 'row-1 up']
+    return res, (min(lv) if lv else None), M
+
+
+def with_tokens(prog, k):
+    for i in range(k):
+        prog = ('alloc', f'pad{i}', [], [], ('halt', 'token'), prog)
+    return prog
+
+
+def check_typed_stop():
+    """Fact 24: FACT24_PROGRAM is simply typed.  From prepared(2, n) (n = 30, 40) it stops
+    at a call whose target is in another row-1 tree, after a row-1 up move with pivot
+    column 0.  It runs to its end from prepared(3, 30).  With k tokens made first
+    (k = 1, 2, 3) it runs to its end from prepared(2, 30), and the lowest row-1 level of
+    the pivots of its row-1 up moves is 2k - 1."""
+    cases, bad = 1, 0
+    types = dict(FACT24_TYPES, **{f'pad{i}': 'b' for i in range(3)})
+    try:
+        type_check(with_tokens(FACT24_PROGRAM, 3), {}, types)
+    except AssertionError:
+        bad += 1
+    kw = dict(max_steps=4000, max_len=600000)
+    for n in (30, 40):
+        res, _, M = run_moves(FACT24_PROGRAM, 2, n, **kw)
+        cases += 1
+        bad += not (res == 'travel fails, target in another row-1 tree'
+                    and ('row-1 up', 0) in M.moves)
+    cases += 1
+    bad += run_moves(FACT24_PROGRAM, 3, 30, **kw)[0] != 'done'
+    for k in (1, 2, 3):
+        res, low, _ = run_moves(with_tokens(FACT24_PROGRAM, k), 2, 30, **kw)
+        cases += 1
+        bad += not (res == 'done' and low == 2 * k - 1)
+    return cases, bad
+
+
+LEVEL_STATS = {}
+
+
+def check_typed_levels():
+    """Fact 25: random simply typed programs, RandomProgram(seed, True, maxrank, 300) with
+    maxrank 4 and 8 (200 seeds each), run to their end from prepared(6, 30).  The levels
+    they use, 6 minus the lowest row-1 level of the pivots of their row-1 up moves, are
+    at most 1 for maxrank 4 and at most 2 for maxrank 8.  LEVEL_STATS keeps the counts."""
+    cases = bad = 0
+    for maxrank in (4, 8):
+        counts = {}
+        for seed in range(200):
+            prog = RandomProgram(seed, True, maxrank=maxrank, budget=300).program()
+            res, low, _ = run_moves(prog, 6, 30, max_steps=4000, max_len=1500000)
+            used = None if low is None else 6 - low
+            counts[used] = counts.get(used, 0) + 1
+            cases += 1
+            bad += not (res == 'done' and (used is None or used <= maxrank // 4))
+        LEVEL_STATS[maxrank] = counts
+    return cases, bad
+
+
+def as_step(term, types):
+    """The program as the body of a step s(tk, k): every value also captures k and tk, and
+    every 'halt done' becomes k(tk)."""
+    if term[0] == 'halt':
+        return ('call', 'k', ['tk']) if term[1] == 'done' else term
+    if term[0] == 'call':
+        return term
+    _, x, capt, params, body, cont = term
+    if types[x] != 'b':
+        capt, body = list(capt) + ['k', 'tk'], as_step(body, types)
+    return ('alloc', x, capt, params, body, as_step(cont, types))
+
+
+def induction_with_step(n, step, extra=()):
+    """kappa_i(tok) = s(tok, kappa_{i+1}) for i < n, kappa_n = kfin; starts at kappa_0(tok0)."""
+    nxt = lambda i: f'kap{i+1}' if i + 1 < n else 'kfin'
+    items = [(f'kap{i}', ['s', nxt(i)], ['tok'], ('call', 's', ['tok', nxt(i)]))
+             for i in range(n - 1, -1, -1)]
+    term = ('batch', items, ('call', 'kap0', ['tok0']))
+    term = ('alloc', 's', [], ['tk', 'k'], step, term)
+    for a in reversed(extra):
+        term = ('alloc',) + a + (term,)
+    term = ('alloc', 'kfin', [], ['tok'], ('halt', 'done'), term)
+    return ('alloc', 'tok0', [], [], ('halt', 'token'), term)
+
+
+def nested_step(depth, m):
+    """s_1(tk, k) = k(new token); s_d(tk, k) runs an induction of length m with step
+    s_{d-1} that ends in k.  Returns the allocations of s_1, ..., s_{depth-1} and the body
+    of s = s_depth."""
+    allocs = []
+    body = ('alloc', 'tok2', [], [], ('halt', 'token'), ('call', 'k', ['tok2']))
+    for d in range(2, depth + 1):
+        allocs.append((f's{d-1}', [f's{d-2}'] if d > 2 else [], ['tk', 'k'], body))
+        nxt = lambda i: f'q{d}_{i+1}' if i + 1 < m else 'k'
+        items = [(f'q{d}_{i}', [f's{d-1}', nxt(i)], ['tok'], ('call', f's{d-1}', ['tok', nxt(i)]))
+                 for i in range(m - 1, -1, -1)]
+        body = ('batch', items, ('call', f'q{d}_0', ['tk']))
+    return allocs, body
+
+
+def nested_induction(n, depth, m=3):
+    allocs, body = nested_step(depth, m)
+    prog = induction_with_step(n, body, allocs)
+    # s captures s_{depth-1}
+    if depth > 1:
+        prog = _capture(prog, 's', f's{depth-1}')
+    return prog
+
+
+def _capture(term, name, y):
+    if term[0] == 'alloc':
+        _, x, capt, params, body, cont = term
+        if x == name:
+            capt = list(capt) + [y]
+        return ('alloc', x, capt, params, body, _capture(cont, name, y))
+    return term
+
+
+def twice_induction(n):
+    """kappa_i(g) = T(g, kappa_{i+1}) for i < n, kappa_n(g) = g(x, cfin); starts at
+    kappa_0(h), with T(g, c) = c(g o g)."""
+    nxt = lambda i: f'kap{i+1}' if i + 1 < n else 'kfin'
+    items = [(f'kap{i}', ['T', nxt(i)], ['g'], ('call', 'T', ['g', nxt(i)]))
+             for i in range(n - 1, -1, -1)]
+    term = ('batch', items, ('call', 'kap0', ['h']))
+    term = ('alloc', 'kfin', ['x', 'cfin'], ['g'], ('call', 'g', ['x', 'cfin']), term)
+    return with_prelude(('alloc',) + TWICE + (term,))
+
+
+def accumulation_types():
+    G = ('b', ('b',))
+    ty = {'tok0': 'b', 'tok': 'b', 'tok2': 'b', 'tk': 'b', 'k': ('b',), 'kfin': ('b',),
+          's': G, 's1': G, 's2': G, 's3': G}
+    ty.update({f'kap{i}': ('b',) for i in range(8)})
+    ty.update({f'q{d}_{i}': ('b',) for d in range(2, 5) for i in range(8)})
+    ty.update(FACT24_TYPES)
+    tw = {'h': G, 'y': 'b', 'x': 'b', 'cfin': ('b',), 'r': 'b', 'T': (G, (G,)), 'g': G,
+          'c': (G,), 'gg': G, 'kk': ('b',), 'kfin': (G,), 'k': ('b',)}
+    tw.update({f'kap{i}': (G,) for i in range(8)})
+    return ty, tw
+
+
+def check_no_accumulation():
+    """Fact 26: the lowest row-1 level of the pivots of the row-1 up moves does not depend
+    on n in three typed families, which all run to their end at t = 2: FACT24_PROGRAM as
+    the step of an induction of length n (n = 1, 2, 3; prepared(2, 40)); induction values
+    nested to depth d (d = 1, 2, 3) with outer length n = 3, 6 (prepared(2, 12)); and the
+    induction g -> g o g of length n (n = 1, ..., 4; prepared(2, 12))."""
+    cases = bad = 0
+    ty, tw = accumulation_types()
+    families = [
+        ([induction_with_step(n, as_step(FACT24_PROGRAM, FACT24_TYPES)) for n in (1, 2, 3)], 40, ty),
+        ([nested_induction(n, d) for d in (1, 2, 3) for n in (3, 6)], 12, ty),
+        ([twice_induction(n) for n in (1, 2, 3, 4)], 12, tw),
+    ]
+    for progs, pairs, types in families:
+        lows = set()
+        for prog in progs:
+            cases += 1
+            try:
+                type_check(prog, {}, types)
+            except AssertionError:
+                bad += 1
+                continue
+            res, low, _ = run_moves(prog, 2, pairs, max_steps=100000, max_len=2000000)
+            bad += res != 'done'
+            lows.add(low)
+        bad += len(lows) != 1
+    return cases, bad
+
+
 if __name__ == '__main__':
     arrays = list(descendants())
     for name, (cases, bad) in [
@@ -1308,6 +1684,9 @@ if __name__ == '__main__':
         ('fact 21 (repeated calls of one value)', check_repeated_calls()),
         ('fact 22 (programs written by hand)', check_hand_programs()),
         ('fact 23 (random programs)', check_random_programs()),
+        ('fact 24 (a typed program that stops at t = 2)', check_typed_stop()),
+        ('fact 25 (levels used by random typed programs)', check_typed_levels()),
+        ('fact 26 (no accumulation over an induction)', check_no_accumulation()),
     ]:
         print(f'{name}: {cases} cases, {bad} failures')
     n, ends, most = RANDOM_STATS['typed']
@@ -1317,3 +1696,8 @@ if __name__ == '__main__':
         print(f'  fact 23, untyped, t={t}: {fails} of 300 stop at a failed travel; calls before'
               f' it: least {least}, median {median}; {same} of 300 runs are the same with 13'
               f' and 21 pairs')
+    for maxrank in (4, 8):
+        counts = LEVEL_STATS[maxrank]
+        low = sum(c for u, c in counts.items() if u is None or u <= 0)
+        print(f'  fact 25, maxrank {maxrank}: programs using at most 0 levels {low}, '
+              f'1 level {counts.get(1, 0)}, 2 levels {counts.get(2, 0)}')
