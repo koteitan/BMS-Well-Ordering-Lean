@@ -33,3 +33,17 @@ Third-party dependencies obtained separately by Lake, including Mathlib
 and lean-constructible-universe, retain their respective licenses,
 copyright notices, and attribution notices. This project does not
 relicense those dependencies.
+
+Modifications by koteitan
+(https://github.com/koteitan/BMS-Well-Ordering-Lean):
+
+Copyright 2026 koteitan.
+
+Licensed under the Apache License, Version 2.0.
+See LICENSE for the full license text.
+
+- Added YesMetaZFC/BMS/BottomRowSegment.lean.
+- Added research/trio-222-strength/README.md and
+  research/trio-222-strength/bottom_row_checks.py.
+- Changed YesMetaZFC/BMS.lean: added the import of
+  YesMetaZFC.BMS.BottomRowSegment.
